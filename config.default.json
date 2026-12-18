@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "id": "home",
+      "name": "首頁",
+      "keys": [
+        { "id": "playpause", "label": "播放／暫停", "glyph": "▶❚❚", "action": { "type": "media", "cmd": "playpause" } },
+        { "id": "prev", "label": "上一首", "glyph": "◀◀", "action": { "type": "media", "cmd": "prev" } },
+        { "id": "next", "label": "下一首", "glyph": "▶▶", "action": { "type": "media", "cmd": "next" } },
+        { "id": "mic", "label": "麥克風", "glyph": "MIC", "action": { "type": "mic-toggle" }, "indicator": "mic" },
+        { "id": "vol-down", "label": "音量 −", "glyph": "−", "action": { "type": "volume", "delta": -6 } },
+        { "id": "vol-up", "label": "音量 +", "glyph": "+", "action": { "type": "volume", "delta": 6 } }
+      ]
+    },
+    {
+      "id": "launch",
+      "name": "啟動",
+      "keys": [
+        { "id": "terminal", "label": "終端機", "glyph": ">_", "action": { "type": "app", "name": "Terminal" } },
+        { "id": "safari", "label": "Safari", "glyph": "@", "action": { "type": "app", "name": "Safari" } },
+        { "id": "notes", "label": "備忘錄", "glyph": "≡", "action": { "type": "app", "name": "Notes" } },
+        { "id": "shot", "label": "截圖", "glyph": "⌘⇧4", "action": { "type": "keys", "key": "4", "mods": ["cmd", "shift"] } }
+      ]
+    }
+  ]
+}

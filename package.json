@@ -1,0 +1,15 @@
+{
+  "name": "a-pad",
+  "version": "0.1.0",
+  "private": true,
+  "description": "把閒置的 iPad 變成 Mac 的 macropad 與資訊看板，只走區網。",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

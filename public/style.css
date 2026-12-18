@@ -1,0 +1,62 @@
+/* 配色全部集中在 :root。以下是「佔位色」，不是傳統色：
+   Nuevo 色庫目前讀不到，拿到後只需換這幾個變數。 */
+:root {
+  --bg: #1f1d1a;        /* 佔位 */
+  --surface: #2b2824;   /* 佔位 */
+  --line: #4a453e;      /* 佔位 */
+  --text: #ece6da;      /* 佔位 */
+  --muted: #a39b8d;     /* 佔位 */
+  --accent: #c8553d;    /* 佔位：麥克風 live、焦點 */
+  --font-ui: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font-family: var(--font-ui); -webkit-user-select: none; user-select: none; overflow: hidden; }
+[hidden] { display: none !important; }
+
+#pair { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 20px; padding: 24px; text-align: center; }
+#pair h1 { margin: 0; font-family: var(--font-mono); font-size: 36px; letter-spacing: .12em; font-weight: 400; }
+#pair p { margin: 0; color: var(--muted); }
+#code { width: 280px; font: 40px var(--font-mono); letter-spacing: .3em; text-align: center;
+  padding: 12px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+button { font: 18px var(--font-ui); color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; min-height: 48px; padding: 0 28px; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#pair-msg { min-height: 1.4em; color: var(--accent) !important; }
+
+#board { height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: 16px; gap: 14px; }
+header { display: flex; gap: 12px; }
+.w { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.w span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lbl { font: 11px var(--font-mono); letter-spacing: .12em; color: var(--muted); }
+#clock { font: 34px var(--font-mono); }
+#date, #now-artist { color: var(--muted); font-size: 14px; }
+#now-title { font-size: 18px; }
+#vol-num { font: 28px var(--font-mono); }
+.bar { height: 6px; background: var(--bg); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--text); transition: width .2s ease-out; }
+
+#pages { flex: 1; position: relative; overflow: hidden; min-height: 0; }
+.page { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap;
+  align-content: flex-start; margin: -6px; transition: transform .25s ease-out; }
+.key { width: calc(33.333% - 12px); margin: 6px; height: calc(50% - 12px); min-height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px; font-size: 16px; position: relative; }
+.key .g { font: 30px var(--font-mono); }
+.key.pressed { background: var(--text); color: var(--bg); }
+.key[data-ind="live"]::after { content: ""; position: absolute; top: 10px; right: 10px; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--accent); }
+.key[data-ind="muted"] .g { color: var(--muted); text-decoration: line-through; }
+
+#dots { display: flex; justify-content: center; gap: 4px; }
+#dots button { min-width: 64px; min-height: 44px; padding: 0 12px; font-size: 14px; }
+#dots button[aria-current="true"] { background: var(--text); color: var(--bg); }
+#toast { position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); margin: 0; padding: 8px 16px;
+  background: var(--surface); border: 1px solid var(--accent); border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+#toast.on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page, .bar i, #toast { transition: none; }
+}

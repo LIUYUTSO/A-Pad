@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>A-Pad</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<section id="pair" hidden>
+  <h1>A-Pad</h1>
+  <p>輸入 Mac 終端機顯示的 6 位數配對碼</p>
+  <input id="code" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="配對碼">
+  <button id="pair-go" type="button">配對</button>
+  <p id="pair-msg" role="status"></p>
+</section>
+
+<section id="board" hidden>
+  <header>
+    <div class="w w-clock"><span id="clock">--:--</span><span id="date"></span></div>
+    <div class="w w-now"><span class="lbl">正在播放</span><span id="now-title">—</span><span id="now-artist"></span></div>
+    <div class="w w-vol"><span class="lbl">音量</span><span id="vol-num">--</span><div class="bar"><i id="vol-bar"></i></div></div>
+  </header>
+  <main id="pages"></main>
+  <nav id="dots" aria-label="頁面"></nav>
+  <p id="toast" role="status"></p>
+</section>
+<script src="/app.js"></script>
+</body>
+</html>
