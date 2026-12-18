@@ -87,3 +87,21 @@ test('HTTP：未配對擋 401；配對後可取 config 並觸發 action；client
     server.close();
   }
 });
+
+test('mic-toggle：靜音前記住原音量，取消靜音時還原；逾時給出授權提示', async () => {
+  const { run } = require('../lib/actions');
+  let mic = 59;
+  const exec = (cmd, args, o, cb) => {
+    const s = args[1];
+    if (s.startsWith('input volume of')) return cb(null, String(mic), '');
+    const m = s.match(/set volume input volume (\d+)/);
+    if (m) { mic = Number(m[1]); return cb(null, '', ''); }
+    cb(new Error('?'));
+  };
+  await run({ type: 'mic-toggle' }, { exec });
+  assert.equal(mic, 0);
+  await run({ type: 'mic-toggle' }, { exec });
+  assert.equal(mic, 59);
+  const killed = (c, a, o, cb) => { const e = new Error('Command failed'); e.killed = true; cb(e, '', ''); };
+  await assert.rejects(run({ type: 'media', cmd: 'playpause' }, { exec: killed }), /授權彈窗/);
+});
